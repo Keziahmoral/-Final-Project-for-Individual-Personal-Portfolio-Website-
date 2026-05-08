@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keziah Moral's Portfolio</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+--bg:#0a0f1c;
+--text:#fff;
+--accent:#7c8cff;
+--accent2:#5eead4;
+}
+
+body{
+font-family:system-ui;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+
+.cursor{
+position:fixed;
+width:200px;height:200px;
+background:radial-gradient(circle,var(--accent),transparent);
+opacity:.15;
+pointer-events:none;
+border-radius:50%;
+z-index:-1;
+}
+
+
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:20px 8%;
+background:rgba(0,0,0,.3);
+backdrop-filter:blur(10px);
+z-index:100;
+}
+
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+}
+
+.hero-text h1{
+font-size:3.5rem;
+}
+
+.typing{
+color:var(--accent);
+}
+
+.hero-img img{
+width:300px;
+border-radius:50%;
+box-shadow:0 0 40px rgba(124,140,255,.6);
+transition:.3s;
+}
+
+.hero-img:hover img{
+transform:scale(1.05);
+}
+
+
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,var(--accent),var(--accent2));
+color:white;
+cursor:pointer;
+display:inline-block;
+text-decoration:none;
+}
+
+
+h2{
+text-align:center;
+padding-top:80px;
+font-size:2rem;
+}
+
+.project-desc{
+text-align:center;
+color:#aaa;
+margin-top:10px;
+}
+
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+padding:50px 8%;
+}
+
+
+.card{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:.5s;
+}
+
+.card:hover img{
+transform:scale(1.2);
+}
+
+
+.card-text{
+position:absolute;
+bottom:0;
+width:100%;
+padding:12px;
+background:rgba(0,0,0,.5);
+backdrop-filter:blur(5px);
+}
+
+.card-text h3{
+font-size:1.1rem;
+}
+
+.card-text p{
+font-size:.85rem;
+color:#ccc;
+margin-top:5px;
+}
+
+.contact{
+padding:80px 8%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:5px 0;
+background:#111;
+border:none;
+color:white;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#aaa;
+}
+
+
+section{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+section.show{
+opacity:1;
+transform:none;
+}
+
+
+@media(max-width:900px){
+.hero{flex-direction:column;text-align:center;}
+.grid{grid-template-columns:1fr;}
+.contact{grid-template-columns:1fr;}
+.hero h1{font-size:2.5rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+
+<header>
+<div>Keziah</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-text">
+<h1>Hi I'm Keziah</h1>
+<h2 class="typing"></h2>
+
+<a href="#projects" class="btn">View Work</a>
+
+</div>
+
+<div class="hero-img">
+<img src="c:\Users\ADMIN\Downloads\Kez.jpg">
+</div>
+</section>
+
+
+<section id="projects">
+
+<h2>My Projects</h2>
+<p class="project-desc">Here are some of my works and practice projects.</p>
+
+<div class="grid">
+
+<div class="card">
+<img src="c:\Users\ADMIN\OneDrive\Pictures\Screenshots\22.png">
+<div class="card-text">
+<h3>Bootstrap Icon</h3>
+<p>A name section using Bootstrap Icons to present identity clearly and stylishly.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="c:\Users\ADMIN\OneDrive\Pictures\Screenshots\21.png">
+<div class="card-text">
+<h3>2026 Calendar</h3>
+<p>A simple calendar that helps organize schedules, events, and important dates.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="c:\Users\ADMIN\OneDrive\Pictures\Screenshots\Screenshot 2026-05-09 003433.png">
+<div class="card-text">
+<h3>Ghibli Online Bookstore Website</h3>
+<p>A Ghibli-themed online bookstore website inspired by cozy storytelling and aesthetics.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<section class="contact">
+<div>
+<p>Email: Keziahmoral30@gmail.com</p>
+<p>Facebook: Keziah Moral</p>
+<p>Contact Number: 09100934351</p>
+<p>Gcash Number: +639552886991</p>
+</div>
+
+<form>
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button class="btn">Send</button>
+</form>
+</section>
+
+<footer>Keziah</footer>
+
+<script>
+
+
+document.addEventListener("mousemove",e=>{
+document.querySelector(".cursor").style.left=e.clientX-100+"px";
+document.querySelector(".cursor").style.top=e.clientY-100+"px";
+});
+
+
+const text="1st year IT student learning web development";
+let i=0;
+
+function type(){
+if(i<text.length){
+document.querySelector(".typing").innerHTML+=text[i];
+i++;
+setTimeout(type,80);
+}
+}
+type();
+
+
+const sections=document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top<window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
